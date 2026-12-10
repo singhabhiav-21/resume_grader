@@ -1,9 +1,5 @@
 import pymupdf4llm
 import re
-import os
-from dotenv import load_dotenv
-
-load_dotenv()
 
 HEADER_PATTERNS = {
     "education": r"education|academic background",
@@ -15,18 +11,8 @@ HEADER_PATTERNS = {
 HEADER_LINE_RE = re.compile(r"^(#{1,6})\s+(.*)$", re.MULTILINE)
 
 
-def convert_pdf_to_markdown(filepath, job_id, md_path=f"{os.getenv('FILE_PATH')}"):
-    md = pymupdf4llm.to_markdown(filepath)
-    file_name = filepath.split("/")[-1]
-    print(file_name)
-    md_path += str(job_id) + file_name + ".md"
-    print(md_path)
-    try:
-        with open(md_path, "x") as file:
-            file.write(md)
-    except FileExistsError:
-        raise FileExistsError("File already exists!")
-    return md, md_path
+def convert_pdf_to_markdown(filepath):
+    return pymupdf4llm.to_markdown(filepath)
 
 
 def classify_headers(header_text: str):

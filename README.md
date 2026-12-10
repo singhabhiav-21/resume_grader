@@ -72,14 +72,13 @@ JWT_KEY=your_jwt_secret_key
 JWT_ALG=HS256
 
 # Storage paths
-FILE_PATH=/absolute/path/to/app/disk_stor/
 CHROMA_PATH=/absolute/path/to/app/chroma_db
 
 # LLM
 GEMINI_API_KEY=your_gemini_api_key
 ```
 
-`FILE_PATH` and `CHROMA_PATH` should be absolute paths on the machine/container running the backend — in Docker these typically point at `/app/disk_stor/` and `/app/chroma_db` per the Dockerfile's `mkdir`.
+`CHROMA_PATH` should be an absolute path on the machine/container running the backend — in Docker this typically points at `/app/chroma_db` per the Dockerfile's `mkdir`.
 
 ---
 

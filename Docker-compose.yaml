@@ -24,7 +24,6 @@ services:
       - DB_NAME=${DB_NAME}
       - JWT_KEY=${JWT_KEY}
       - JWT_ALG=${JWT_ALG}
-      - FILE_PATH=/backend/app/disk_stor/
       - CHROMA_PATH=/backend/app/chroma_db
       - GEMINI_API_KEY=${GEMINI_API_KEY}
     depends_on:

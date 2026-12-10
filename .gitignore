@@ -10,5 +10,4 @@ chroma_db/
 Progress_report.md
 frontend/node_modules
 frontend/dist
-/Users/abhinavsingh/resume-grader/app/chroma_db
-/Users/abhinavsingh/resume-grader/app/disk_stor
+app/disk_stor/

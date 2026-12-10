@@ -49,7 +49,7 @@ def user_upload_pdf(user_id: Annotated[uuid.UUID, Depends(get_current_user)],
         temp.write(filebytes)
         temp_path = temp.name
     try:
-        pdf_to_md, md_path = convert_pdf_to_markdown(temp_path, job_id)
+        pdf_to_md = convert_pdf_to_markdown(temp_path)
         chunks = split_markdown_to_chunks(pdf_to_md)
         chunked = chunk_for_embedding(chunks)
         ready = prepare_to_embed(chunked)
@@ -57,7 +57,6 @@ def user_upload_pdf(user_id: Annotated[uuid.UUID, Depends(get_current_user)],
         os.unlink(temp_path)
     create_resume_collection(job_id, ready)
     add_job(job_id, user_id, "Processing resume")
-    os.remove(md_path)
     print(f"CREATED collection resume for job_id={job_id!r} type={type(job_id)}")
     return {"filename": file.filename, "status": "success", "job_id": job_id}
 
