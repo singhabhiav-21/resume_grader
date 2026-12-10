@@ -6,6 +6,7 @@
 
 Upload a PDF resume and paste a job description: Resume Grader embeds both, matches every job requirement against the closest part of the resume, and sorts each one into covered, partial or gap. A Gemini model then turns that match data into recruiter-style feedback, streamed to the browser as it is written.
 
+[![CI](https://github.com/singhabhiav-21/resume_grader/actions/workflows/cicd.yml/badge.svg)](https://github.com/singhabhiav-21/resume_grader/actions/workflows/cicd.yml)
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat&logo=fastapi&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat&logo=postgresql&logoColor=white)
@@ -108,7 +109,7 @@ Registration with name and password rules · bcrypt password hashing · JWT bear
 | **Backend** | Python 3.11, FastAPI, Uvicorn, SQLAlchemy, Alembic, sentence-transformers, PyMuPDF, pymupdf4llm, google-genai, PyJWT, bcrypt |
 | **Database** | PostgreSQL 15 (users and jobs), ChromaDB (embeddings, persisted to disk) |
 | **Frontend** | React 19, Vite 8, oxlint |
-| **DevOps** | Docker, Docker Compose, GitHub Actions (workflow in progress) |
+| **DevOps** | Docker, Docker Compose, GitHub Actions |
 | **Hosting** | Vercel (frontend), Railway (backend), Neon (PostgreSQL) |
 
 ---
@@ -150,7 +151,7 @@ resume_grader/
 │   └── requirements.txt
 ├── alembic/                # database migrations
 ├── frontend/               # React + Vite client, with its own Dockerfile
-├── .github/workflows/      # GitHub Actions workflow
+├── .github/workflows/      # CI: backend tests and migrations, frontend lint and build
 └── docker-compose.yaml     # PostgreSQL, API and frontend
 ```
 
@@ -300,7 +301,10 @@ The full schema is in [`alembic/versions/f1bfe51c6d66_initial_schema.py`](alembi
 
 ## Testing
 
-Tests use pytest and are configured in `pytest.ini` (test path `app/tests`). The current suite has two unit tests for user registration and login, with the database and bcrypt mocked, so no running database is needed. A GitHub Actions workflow is started in `.github/workflows/cicd.yml` (it defines a PostgreSQL service) but has no steps yet, so CI does not run the tests.
+Tests use pytest and are configured in `pytest.ini` (test path `app/tests`). The current suite has two unit tests for user registration and login, with the database and bcrypt mocked, so no running database is needed. GitHub Actions (`.github/workflows/cicd.yml`) runs on every push and pull request to `main`, in two jobs:
+
+- **Backend:** installs the Python dependencies, runs `alembic upgrade head` against a PostgreSQL 15 service container, then runs `pytest`
+- **Frontend:** runs `npm ci`, `npm run lint` (oxlint) and `npm run build`
 
 ```bash
 pytest
@@ -324,9 +328,9 @@ pytest
 
 - [ ] Background job queue for long-running analyses
 - [ ] OCR fallback for scanned resumes
-- [ ] Finish the GitHub Actions workflow so tests run on every push
 - [ ] Tests for the analyze routes and the RAG pipeline
 - [x] Alembic migrations for users and jobs
+- [x] CI that runs migrations, tests, lint and build on every push
 - [x] Slow PDF, embedding, database and LLM work moved off the event loop
 - [x] Resumes no longer written to disk during upload
 
