@@ -36,9 +36,9 @@ class UserUploadJobDesc(BaseModel):
 
 
 @router.post("/upload_resume", response_model=UserUploadRespnse)
-async def user_upload_pdf(user_id: Annotated[uuid.UUID, Depends(get_current_user)],
+def user_upload_pdf(user_id: Annotated[uuid.UUID, Depends(get_current_user)],
                           file: Annotated[UploadFile, File()]):
-    filebytes = await file.read()
+    filebytes = file.file.read()
     try:
         validate_pdf(filebytes)
     except PDFValidationError as e:
@@ -63,7 +63,7 @@ async def user_upload_pdf(user_id: Annotated[uuid.UUID, Depends(get_current_user
 
 
 @router.post(path="/upload/job_description")
-async def user_input_jd(user_id: Annotated[uuid.UUID, Depends(get_current_user)], request: UserUploadJobDesc):
+def user_input_jd(user_id: Annotated[uuid.UUID, Depends(get_current_user)], request: UserUploadJobDesc):
     jd_text = request.description
     job_id = request.job_id
     if not check_job(job_id, user_id):
@@ -84,7 +84,7 @@ async def user_input_jd(user_id: Annotated[uuid.UUID, Depends(get_current_user)]
 
 
 @router.post(path="/analyze/{job_id}")
-async def analyze(user_id: Annotated[uuid.UUID, Depends(get_current_user)], job_id: str):
+def analyze(user_id: Annotated[uuid.UUID, Depends(get_current_user)], job_id: str):
     if not check_job(job_id, user_id):
         raise HTTPException(status_code=404, detail="Job not Found!")
 

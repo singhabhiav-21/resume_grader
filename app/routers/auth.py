@@ -27,7 +27,7 @@ class LoginResponse(BaseModel):
 
 
 @router.post("/register", status_code=status.HTTP_201_CREATED)
-async def create_user(request: RegisterUserRequest):
+def create_user(request: RegisterUserRequest):
     result = register_user(email=request.email, password=request.password, name=request.name)
     if not result:
         raise HTTPException(status_code=400, detail="Requirements Not Met!")
@@ -35,7 +35,7 @@ async def create_user(request: RegisterUserRequest):
 
 
 @router.post("/login", response_model=LoginResponse)
-async def user_login(form_data: Annotated[OAuth2PasswordRequestForm, Depends()]) -> LoginResponse:
+def user_login(form_data: Annotated[OAuth2PasswordRequestForm, Depends()]) -> LoginResponse:
     result = login_user(form_data.username, form_data.password)
     if not result:
         raise HTTPException(status_code=401, detail="Invalid Credentials")
