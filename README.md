@@ -15,7 +15,7 @@ Upload a PDF resume and paste a job description: Resume Grader embeds both, matc
 
 [**Demo Video**](https://www.youtube.com/watch?v=ZfMPQVu_QVk) · [Getting Started](#getting-started) · [API](#api-reference) · [Roadmap](#roadmap)
 
-<a href="https://www.youtube.com/watch?v=ZfMPQVu_QVk"><img width="720" height="405" alt="Resume Grader demo video" src="https://img.youtube.com/vi/ZfMPQVu_QVk/maxresdefault.jpg" /></a>
+<a href="https://www.youtube.com/watch?v=ZfMPQVu_QVk"><img width="720" height="405" alt="Resume Grader demo video" src="docs/demo-thumbnail.png" /></a>
 
 </div>
 
