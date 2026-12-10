@@ -6,7 +6,7 @@ load_dotenv()
 
 def get_engine():
     url = (
-        f"postgresql://{os.getenv('DB_USER')}:"
+        f"postgresql+psycopg2://{os.getenv('DB_USER')}:"
         f"{os.getenv('DB_PASSWORD')}@"
         f"{os.getenv('DB_HOST')}:"
         f"{os.getenv('DB_PORT', '5432')}/"
