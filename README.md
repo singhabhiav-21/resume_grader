@@ -12,7 +12,9 @@ Upload a PDF resume and paste a job description: Resume Grader embeds both, matc
 ![React](https://img.shields.io/badge/React-61DAFB?style=flat&logo=react&logoColor=black)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat&logo=docker&logoColor=white)
 
-[Getting Started](#getting-started) · [API](#api-reference) · [Roadmap](#roadmap)
+[**Demo Video**](https://www.youtube.com/watch?v=ZfMPQVu_QVk) · [Getting Started](#getting-started) · [API](#api-reference) · [Roadmap](#roadmap)
+
+<a href="https://www.youtube.com/watch?v=ZfMPQVu_QVk"><img width="720" height="405" alt="Resume Grader demo video" src="https://img.youtube.com/vi/ZfMPQVu_QVk/maxresdefault.jpg" /></a>
 
 </div>
 
